@@ -9,7 +9,6 @@ fun List<Elf>.findElfWithMostWeight() = this.findNumberOfElfsWithMostWeight(1).f
 fun List<Elf>.findNumberOfElfsWithMostWeight(n: Int) = this.sortedByDescending { it.calculateTotalCalories() }.take(n)
 
 fun main() {
-
     val data = ContentReader2022.readFileAsText(day)
     val elfs = ElfBuilder.buildElfs(data)
 
@@ -18,6 +17,4 @@ fun main() {
 
     val topThree = elfs.findNumberOfElfsWithMostWeight(3)
     println(topThree.sumOf { it.calculateTotalCalories() })
-
-
 }

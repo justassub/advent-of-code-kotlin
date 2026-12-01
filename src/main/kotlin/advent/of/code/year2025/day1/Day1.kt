@@ -3,9 +3,11 @@ package advent.of.code.year2025.day1
 import advent.of.code.ContentReader
 
 fun main() {
-    val data = ContentReader.readFileAsLines(2025, 1).map { it[0] to it.drop(1) }
-        .map { SafeDial(SafeDialDirection.fromChar(it.first), it.second.toInt()) }
-
+    val data =
+        ContentReader
+            .readFileAsLines(2025, 1)
+            .map { it[0] to it.drop(1) }
+            .map { SafeDial(SafeDialDirection.fromChar(it.first), it.second.toInt()) }
 
     val startingPoint = 50
     val targetPoint = 0
@@ -21,9 +23,10 @@ fun main() {
 private fun turnBySimpleDials(
     startPoint: Int,
     dials: List<SafeDial>,
-    maxValue: Int, activateAction: (Int) -> Unit
-): Int {
-    return dials.fold(startPoint) { acc, dial ->
+    maxValue: Int,
+    activateAction: (Int) -> Unit,
+): Int =
+    dials.fold(startPoint) { acc, dial ->
         when (dial.direction) {
             SafeDialDirection.LEFT -> (acc - dial.steps)
             SafeDialDirection.RIGHT -> (acc + dial.steps)
@@ -32,22 +35,23 @@ private fun turnBySimpleDials(
                 activateAction(this)
             }
     }
-}
 
 private data class SafeDial(
-    val direction: SafeDialDirection, val steps: Int
+    val direction: SafeDialDirection,
+    val steps: Int,
 )
 
 private enum class SafeDialDirection {
-    LEFT, RIGHT;
+    LEFT,
+    RIGHT,
+    ;
 
     companion object {
-        fun fromChar(char: Char): SafeDialDirection {
-            return when (char) {
+        fun fromChar(char: Char): SafeDialDirection =
+            when (char) {
                 'L' -> LEFT
                 'R' -> RIGHT
                 else -> throw IllegalArgumentException("Invalid direction")
             }
-        }
     }
 }
